@@ -79,7 +79,7 @@ export default function HeroSection() {
         </h1>
 
         <p className="animate-fade-rise-delay text-white/60 text-base sm:text-lg max-w-2xl mt-8 leading-relaxed">
-          AI-powered automations paired with premium websites and brand systems — built for ambitious small businesses ready to scale.
+          Intelligent software and AI-driven solutions designed to transform how businesses operate and scale.
         </p>
 
         <div className="animate-fade-rise-delay-2 mt-12 flex flex-col gap-4 sm:flex-row">
