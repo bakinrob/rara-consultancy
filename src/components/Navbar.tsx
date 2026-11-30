@@ -69,7 +69,7 @@ export default function Navbar() {
               src={raraLogo}
               alt="Rara Consultancy"
               className={cn(
-                'relative h-11 md:h-14 w-auto transition-all duration-500',
+                'relative h-12 md:h-16 w-auto transition-all duration-500',
                 onDark ? 'brightness-0 invert' : 'brightness-0'
               )}
             />
