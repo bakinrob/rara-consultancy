@@ -58,7 +58,7 @@ export default function Navbar() {
         )}
       >
         <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <a href="#" className="group relative flex items-center">
+          <a href="#" className="group relative flex items-center gap-3 md:gap-4">
             <div
               className={cn(
                 'absolute -inset-3 rounded-[1.75rem] transition-all duration-500 blur-xl',
@@ -69,10 +69,28 @@ export default function Navbar() {
               src={raraLogo}
               alt="Rara Consultancy"
               className={cn(
-                'relative h-12 md:h-16 w-auto transition-all duration-500',
+                'relative h-11 md:h-14 w-auto transition-all duration-500',
                 onDark ? 'brightness-0 invert' : 'brightness-0'
               )}
             />
+            <span className="relative hidden sm:flex flex-col leading-none">
+              <span
+                className={cn(
+                  'font-display-serif text-[26px] md:text-[30px] tracking-tight transition-colors duration-500',
+                  onDark ? 'text-white' : 'text-slate-900'
+                )}
+              >
+                Rara
+              </span>
+              <span
+                className={cn(
+                  'mt-1 text-[9px] md:text-[10px] uppercase tracking-[0.34em] transition-colors duration-500',
+                  onDark ? 'text-white/55' : 'text-slate-500'
+                )}
+              >
+                Consultancy
+              </span>
+            </span>
           </a>
 
           {/* Desktop */}
