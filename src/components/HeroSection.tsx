@@ -68,10 +68,6 @@ export default function HeroSection() {
 
       {/* Hero content */}
       <div className="relative z-10 px-6 pt-32 pb-40 flex flex-col items-center max-w-5xl mx-auto">
-        <p className="animate-fade-rise text-xs font-semibold uppercase tracking-[0.38em] text-white/60 mb-8">
-          Rara Consultancy
-        </p>
-
         <h1
           className="font-display-serif text-[clamp(2.8rem,7vw,6.5rem)] font-normal leading-[0.95] tracking-[-0.04em]"
         >
