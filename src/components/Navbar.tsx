@@ -65,6 +65,24 @@ export default function Navbar() {
                 scrolled ? 'bg-primary/18 group-hover:bg-primary/28' : 'bg-white/0 group-hover:bg-white/10'
               )}
             />
+            <span className="relative hidden sm:flex items-baseline gap-2 md:gap-3">
+              <span
+                className={cn(
+                  'text-[13px] md:text-[15px] font-semibold uppercase tracking-[0.34em] transition-colors duration-500',
+                  onDark ? 'text-white' : 'text-slate-900'
+                )}
+              >
+                Rara
+              </span>
+              <span
+                className={cn(
+                  'text-[10px] md:text-[11px] font-medium uppercase tracking-[0.34em] transition-colors duration-500',
+                  onDark ? 'text-white/55' : 'text-slate-500'
+                )}
+              >
+                Consultancy
+              </span>
+            </span>
             <img
               src={raraLogo}
               alt="Rara Consultancy"
@@ -73,24 +91,6 @@ export default function Navbar() {
                 onDark ? 'brightness-0 invert' : 'brightness-0'
               )}
             />
-            <span className="relative hidden sm:flex flex-col leading-none">
-              <span
-                className={cn(
-                  'font-display-serif text-[26px] md:text-[30px] tracking-tight transition-colors duration-500',
-                  onDark ? 'text-white' : 'text-slate-900'
-                )}
-              >
-                Rara
-              </span>
-              <span
-                className={cn(
-                  'mt-1 text-[9px] md:text-[10px] uppercase tracking-[0.34em] transition-colors duration-500',
-                  onDark ? 'text-white/55' : 'text-slate-500'
-                )}
-              >
-                Consultancy
-              </span>
-            </span>
           </a>
 
           {/* Desktop */}
