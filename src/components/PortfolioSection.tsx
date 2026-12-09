@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { projects } from '@/content/homeContent';
 import { ArrowUpRight } from 'lucide-react';
-import FeaturedPlatform from '@/components/FeaturedPlatform';
+import StatementAgentCaseStudy from '@/components/case-study/StatementAgentCaseStudy';
 
 function BrowserFrame({ project, className = '' }: { project: typeof projects[number]; className?: string }) {
   return (
@@ -90,8 +90,8 @@ export default function PortfolioSection() {
   }, []);
 
   return (
-    <section id="work" ref={sectionRef} className="bg-[#eef3fb] px-6 py-32 text-slate-950">
-      <div className="mx-auto max-w-7xl">
+    <section id="work" ref={sectionRef} className="bg-[#eef3fb] py-32 text-slate-950">
+      <div className="mx-auto max-w-7xl px-6">
         <div className="portfolio-heading mb-16 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.34em] text-slate-400">Selected work</p>
@@ -105,9 +105,12 @@ export default function PortfolioSection() {
             Real client work, from custom AI platforms and automation systems to full brand builds.
           </p>
         </div>
+      </div>
 
-        <FeaturedPlatform />
+      {/* Flagship case study runs edge to edge, outside the grid container */}
+      <StatementAgentCaseStudy />
 
+      <div className="mx-auto max-w-7xl px-6 pt-24">
         {/* Bento grid */}
         <div className="portfolio-grid grid gap-5 md:grid-cols-2 lg:grid-cols-6 auto-rows-[340px] md:auto-rows-[380px]">
           {/* Atrium — large */}
