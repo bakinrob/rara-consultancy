@@ -2,9 +2,8 @@ import { useRef, useState } from 'react';
 import { ArrowUpRight, Play, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import demoAsset from '@/assets/oakland-check-snap-demo.mp4.asset.json';
 
-const demoUrl = demoAsset.url;
+const demoUrl = '/oakland-check-snap-demo.mp4';
 const caption = 'Live product walkthrough using sample data. All real client records stay strictly private.';
 
 export default function FeaturedPlatform() {
