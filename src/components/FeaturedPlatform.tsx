@@ -1,25 +1,19 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight, Play, Volume2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import demoAsset from '@/assets/oakland-check-snap-demo.mp4.asset.json';
 
-const demoUrl = '/statement-agent-demo.mp4';
+const demoUrl = demoAsset.url;
 const caption = 'Live product walkthrough using sample data. All real client records stay strictly private.';
 
 export default function FeaturedPlatform() {
-  const [available, setAvailable] = useState(false);
+  const [available, setAvailable] = useState(true);
   const [open, setOpen] = useState(false);
   const inlineVideo = useRef<HTMLVideoElement>(null);
   const modalVideo = useRef<HTMLVideoElement>(null);
+  const watchButton = useRef<HTMLButtonElement>(null);
   const [playbackError, setPlaybackError] = useState(false);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(demoUrl, { method: 'HEAD', signal: controller.signal })
-      .then((response) => setAvailable(response.ok && Boolean(response.headers.get('content-type')?.startsWith('video/'))))
-      .catch(() => {});
-    return () => controller.abort();
-  }, []);
 
   const watchDemo = () => {
     inlineVideo.current?.pause();
@@ -65,7 +59,7 @@ export default function FeaturedPlatform() {
             CLIENT: MICHIGAN CPA FIRM&nbsp; · &nbsp;STACK: PYTHON, AI VISION, MOBILE PWA
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Button onClick={watchDemo} disabled={!available} className="h-auto min-h-11 whitespace-normal px-5 py-3">
+            <Button ref={watchButton} onClick={watchDemo} disabled={!available} className="h-auto min-h-11 whitespace-normal px-5 py-3">
               <Volume2 aria-hidden="true" /> Watch Demo with Sound
             </Button>
             <Button asChild variant="link" className="h-auto whitespace-normal px-0 py-2">
@@ -80,7 +74,7 @@ export default function FeaturedPlatform() {
             ) : (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
                 <Play className="h-8 w-8 opacity-50" strokeWidth={1} aria-hidden="true" />
-                <p className="text-sm text-secondary-foreground/70">Demo video coming soon</p>
+                <p className="text-sm text-secondary-foreground/70">Demo video is temporarily unavailable</p>
               </div>
             )}
           </div>
@@ -88,7 +82,7 @@ export default function FeaturedPlatform() {
         </figure>
       </div>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="featured-project w-[calc(100%-2rem)] max-w-6xl rounded-xl border-border bg-background p-5 text-foreground sm:p-6" onOpenAutoFocus={playWithSound}>
+        <DialogContent className="featured-project w-[calc(100%-2rem)] max-w-6xl rounded-xl border-border bg-background p-5 text-foreground sm:p-6" onOpenAutoFocus={playWithSound} onCloseAutoFocus={(event) => { event.preventDefault(); watchButton.current?.focus(); }}>
           <DialogTitle className="pr-8 font-display-serif text-2xl tracking-normal">Statement Agent &amp; Check Snap</DialogTitle>
           <video ref={modalVideo} src={available ? demoUrl : undefined} controls playsInline autoPlay onLoadedData={playWithSound} aria-label="Full-size Statement Agent and Check Snap demo" className="aspect-video max-h-[70svh] w-full rounded-lg bg-secondary object-contain" />
           {playbackError && <p role="status" className="text-sm text-muted-foreground">Press play to start the demo with sound.</p>}
