@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { projects } from '@/content/homeContent';
 import { ArrowUpRight } from 'lucide-react';
+import FeaturedPlatform from '@/components/FeaturedPlatform';
 
 function BrowserFrame({ project, className = '' }: { project: typeof projects[number]; className?: string }) {
   return (
@@ -101,9 +102,11 @@ export default function PortfolioSection() {
             </h2>
           </div>
           <p className="max-w-2xl text-lg leading-8 text-slate-600">
-            Every project shown here is live work — click through to see it for yourself.
+            Real client work, from custom AI platforms and automation systems to full brand builds.
           </p>
         </div>
+
+        <FeaturedPlatform />
 
         {/* Bento grid */}
         <div className="portfolio-grid grid gap-5 md:grid-cols-2 lg:grid-cols-6 auto-rows-[340px] md:auto-rows-[380px]">
